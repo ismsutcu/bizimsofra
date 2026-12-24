@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BİZİM SOFRA | Online Menü ve Sipariş</title>
+  <title>BULVAR YEMEK SALONU | Online Menü ve Sipariş</title>
   <style>
     :root {
       --primary: #d35400;
@@ -40,7 +40,7 @@
       flex-wrap: wrap;
     }
     .brand {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: var(--primary);
       letter-spacing: 0.5px;
@@ -410,7 +410,7 @@
 
 <header>
   <div class="header-inner">
-    <div class="brand" id="brandLogo" title="Yönetici girişi için 5 kez tıklayın">BİZİM SOFRA</div>
+    <div class="brand" id="brandLogo" title="Yönetici girişi için 5 kez tıklayın">BULVAR YEMEK SALONU</div>
     <div class="header-actions">
       <a class="btn-wa" href="https://wa.me/905051349359" target="_blank">WhatsApp Hattı</a>
       <button class="btn-cart" onclick="openModal('cartModal')">Sepetim <span class="cart-badge" id="cartCount">0</span></button>
@@ -439,7 +439,7 @@
 <footer>
   <div class="foot-grid">
     <div class="foot-box">
-      <h3>BİZİM SOFRA</h3>
+      <h3>BULVAR YEMEK SALONU</h3>
       <p>“Geleneksel Lezzetin Sıcak Adresi”</p>
       <p>Yetkili: <strong>İsmail Sütçü</strong></p>
     </div>
@@ -567,7 +567,7 @@
 <div class="modal-bg" id="adminPanelModal">
   <div class="modal admin-modal">
     <div class="modal-head" style="background:#1f2937;">
-      <h3>BİZİM SOFRA - Yönetim Paneli</h3>
+      <h3>BULVAR YEMEK SALONU - Yönetim Paneli</h3>
       <button class="modal-close" onclick="closeModal('adminPanelModal')">&times;</button>
     </div>
     <div class="modal-body">
@@ -698,7 +698,7 @@
     }
     productGrid.innerHTML = list.map(p => `
       <div class="card">
-        <img src="${p.img || 'https://via.placeholder.com/300x180?text=BIZIM+SOFRA'}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x180?text=BIZIM+SOFRA'">
+        <img src="${p.img || p.image || 'https://via.placeholder.com/300x180?text=BULVAR+YEMEK'}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x180?text=BULVAR+YEMEK'">
         <div class="card-body">
           <div class="card-title">${p.name}</div>
           <div class="card-desc">${p.desc || ""}</div>
@@ -784,7 +784,7 @@
     if (!name || !phone || !addr) return alert("Lütfen ad, telefon ve adres bilgilerinizi doldurun.");
 
     let total = 0;
-    let msg = `*YENİ SİPARİŞ - BİZİM SOFRA*\n\n`;
+    let msg = `*YENİ SİPARİŞ - BULVAR YEMEK SALONU*\n\n`;
     cart.forEach(i => {
       const sub = i.price * i.qty;
       total += sub;
@@ -897,7 +897,7 @@
     pName.value = p.name || "";
     pCat.value = p.category || "";
     pPrice.value = p.price || "";
-    pImg.value = p.img || "";
+    pImg.value = p.img || p.image || "";
     pDesc.value = p.desc || "";
     document.getElementById("formProdTitle").textContent = "Ürünü Düzenle";
     cancelEditBtn.style.display = "inline-block";
