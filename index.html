@@ -859,7 +859,7 @@
     };
     try {
       if (editProdId.value) {
-        await set(ref(db, "products/" + editProdId.value), payload);
+        await set(ref(db, "bizim_sofra/"products/" + editProdId.value), payload);
         adminMsg.textContent = "Ürün güncellendi.";
       } else {
         await push(productsRef, payload);
