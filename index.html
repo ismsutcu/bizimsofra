@@ -628,7 +628,7 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getDatabase(app);
-  const productsRef = ref(db, "products");
+  const productsRef = ref(db, "bizim_sofra/ "products");
 
   const WHATSAPP_NO = "905051349359";
   let products = [];
@@ -905,7 +905,7 @@
 
   window.delProd = async (id) => {
     if (!confirm("Bu ürünü silmek istediğine emin misin?")) return;
-    await remove(ref(db, "products/" + id));
+    await remove(ref(db, "bizim_sofra/ "products/" + id));
   };
 
   updateCartUI();
