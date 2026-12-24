@@ -628,7 +628,7 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getDatabase(app);
-  const productsRef = ref(db, "bizim_sofra/ "products");
+  const productsRef = ref(db, "bizim_sofra/ products");
 
   const WHATSAPP_NO = "905051349359";
   let products = [];
@@ -859,7 +859,7 @@
     };
     try {
       if (editProdId.value) {
-        await set(ref(db, "bizim_sofra/"products/" + editProdId.value), payload);
+        await set(ref(db, "bizim_sofra/products")/" + editProdId.value), payload);
         adminMsg.textContent = "Ürün güncellendi.";
       } else {
         await push(productsRef, payload);
@@ -905,7 +905,7 @@
 
   window.delProd = async (id) => {
     if (!confirm("Bu ürünü silmek istediğine emin misin?")) return;
-    await remove(ref(db, "bizim_sofra/ "products/" + id));
+    await remove(ref(db, "bizim_sofra/products")/" + id));
   };
 
   updateCartUI();
