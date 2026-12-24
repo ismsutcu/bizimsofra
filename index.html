@@ -406,10 +406,10 @@
   .modal {
     background: #fff;
     width: 100%;
-    max-width: 500px;
+    max-width: 520px;
     border-radius: 14px;
     overflow: hidden;
-    max-height: 90vh;
+    max-height: 92vh;
     display: flex;
     flex-direction: column;
     box-shadow: 0 20px 30px rgba(0,0,0,0.25);
@@ -463,13 +463,27 @@
     cursor: pointer;
   }
 
-  /* Sepet & Ödeme */
+  /* Sepet & Teslimat Formu */
   .cart-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 10px 0;
     border-bottom: 1px solid #e5e7eb;
+  }
+
+  .customer-box {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 14px 0;
+  }
+
+  .customer-box h4 {
+    font-size: 0.95rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
   }
 
   .pay-opt {
@@ -541,6 +555,10 @@
     .form-grid { grid-template-columns: 1fr; }
   }
 
+  .form-group {
+    margin-bottom: 10px;
+  }
+
   .form-group label {
     display: block;
     font-size: 0.82rem;
@@ -554,6 +572,11 @@
     border: 1px solid #d1d5db;
     border-radius: 6px;
     font-size: 0.9rem;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--primary);
   }
 
   table.admin-table {
@@ -675,7 +698,7 @@
   <div class="modal-bg" id="cartModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>Sepetim ve Ödeme</h3>
+        <h3>Sepetim ve Sipariş Bilgileri</h3>
         <button class="modal-close" onclick="closeModal('cartModal')">&times;</button>
       </div>
       <div class="modal-body">
@@ -685,7 +708,30 @@
           <span id="cartTotal">0,00 ₺</span>
         </div>
 
-        <h4 style="margin-bottom:8px; font-size:0.95rem;">Ödeme Seçenekleri:</h4>
+        <!-- Sipariş Veren Bilgileri -->
+        <div class="customer-box">
+          <h4>📍 Teslimat & İletişim Bilgileri</h4>
+          <div class="form-grid" style="margin-bottom:0;">
+            <div class="form-group">
+              <label for="custName">Adınız Soyadınız *</label>
+              <input type="text" id="custName" placeholder="Örn: Ahmet Yılmaz">
+            </div>
+            <div class="form-group">
+              <label for="custPhone">Telefon Numaranız *</label>
+              <input type="tel" id="custPhone" placeholder="05XX XXX XX XX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="custAddress">Teslimat Adresi *</label>
+            <textarea id="custAddress" rows="2" placeholder="Mahalle, sokak, bina no, daire no ve tarif..."></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="custNote">Sipariş Notu (İsteğe bağlı)</label>
+            <input type="text" id="custNote" placeholder="Örn: Soğansız olsun, zile basmayın...">
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:8px; font-size:0.95rem;">💳 Ödeme Seçenekleri:</h4>
         <label class="pay-opt">
           <input type="radio" name="payType" value="İyzico Link ile Ödeme" onchange="onPayChange()" checked>
           <strong>İyzico Link ile Ödeme</strong>
@@ -714,7 +760,7 @@
           <strong>Teslimde Nakit Ödeme</strong>
         </label>
 
-        <button class="btn-add" style="background:var(--green); margin-top:10px;" onclick="sendOrderWhatsapp()">Siparişi WhatsApp ile Gönder</button>
+        <button class="btn-add" style="background:var(--green); margin-top:10px; font-size:0.95rem; padding:11px;" onclick="sendOrderWhatsapp()">Siparişi WhatsApp ile Gönder</button>
       </div>
     </div>
   </div>
@@ -758,724 +804,4 @@
         <!-- Sekme 1: Ürün Ekle / Düzenle / Sil / Sırala -->
         <div id="tabProducts" class="admin-tab-content">
           <h4 id="formProdTitle" style="margin-bottom:10px;">Yeni Ürün Ekle</h4>
-          <input type="hidden" id="editProdId" value="">
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Ürün Adı</label>
-              <input type="text" id="newProdName" placeholder="Örn: Urfa Kebap">
-            </div>
-            <div class="form-group">
-              <label>Kategori</label>
-              <input type="text" id="newProdCat" placeholder="Örn: Kebap & Izgara">
-            </div>
-            <div class="form-group">
-              <label>Fiyat (₺)</label>
-              <input type="number" id="newProdPrice" placeholder="320">
-            </div>
-            <div class="form-group">
-              <label>Görsel URL (İsteğe bağlı)</label>
-              <input type="text" id="newProdImg" placeholder="https://...">
-            </div>
-          </div>
-          <div class="form-group" style="margin-bottom:12px;">
-            <label>Ürün Açıklaması</label>
-            <textarea id="newProdDesc" rows="2" placeholder="Ürün içeriği..."></textarea>
-          </div>
-          <div style="margin-bottom:20px;">
-            <button class="btn-add" id="btnSaveProd" style="width:auto; padding:8px 18px;" onclick="adminSaveProduct()">Ürünü Ekle</button>
-            <button class="btn-sm" id="btnCancelEdit" style="background:#6b7280; padding:8px 14px; display:none;" onclick="resetProdForm()">İptal</button>
-          </div>
-
-          <h4 style="margin-bottom:8px;">Mevcut Ürünler (▲ / ▼ ile yerlerini değiştirebilirsiniz)</h4>
-          <div style="overflow-x:auto;">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th style="width:70px;">Sıra</th>
-                  <th>Ürün</th>
-                  <th>Kategori</th>
-                  <th>Fiyat</th>
-                  <th>İşlem</th>
-                </tr>
-              </thead>
-              <tbody id="adminProductTable"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Sekme 2: Kategori Sıralama -->
-        <div id="tabCategories" class="admin-tab-content" style="display:none;">
-          <h4 style="margin-bottom:10px;">Kategori Sırasını Değiştir</h4>
-          <p style="font-size:0.84rem; color:#4b5563; margin-bottom:12px;">Üst menüdeki kategorilerin görünüm sırasını yukarı/aşağı oklarıyla ayarlayın:</p>
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th style="width:80px;">Sıra</th>
-                <th>Kategori Adı</th>
-                <th style="width:120px;">Taşı</th>
-              </tr>
-            </thead>
-            <tbody id="adminCategoryTable"></tbody>
-          </table>
-        </div>
-
-        <!-- Sekme 3: Site & Ödeme Bilgileri -->
-        <div id="tabSettings" class="admin-tab-content" style="display:none;">
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Restoran Ünvanı</label>
-              <input type="text" id="setBrand">
-            </div>
-            <div class="form-group">
-              <label>Slogan</label>
-              <input type="text" id="setSlogan">
-            </div>
-            <div class="form-group">
-              <label>Yetkili Ad Soyad</label>
-              <input type="text" id="setOwner">
-            </div>
-            <div class="form-group">
-              <label>Telefon / WhatsApp</label>
-              <input type="text" id="setPhone">
-            </div>
-            <div class="form-group">
-              <label>E-mail</label>
-              <input type="text" id="setEmail">
-            </div>
-            <div class="form-group">
-              <label>İyzico Ödeme Linki (Opsiyonel)</label>
-              <input type="text" id="setIyzico">
-            </div>
-            <div class="form-group">
-              <label>IBAN Numarası</label>
-              <input type="text" id="setIban">
-            </div>
-            <div class="form-group">
-              <label>Adres</label>
-              <input type="text" id="setAddress">
-            </div>
-          </div>
-          <button class="btn-add" style="width:auto; padding:10px 20px;" onclick="saveSiteSettings()">Ayarları Kaydet</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCq-qIa1XrtLH-oJQxgKbQWTqdZEPxhSvU",
-    authDomain: "bulvar-yemek-salonu.firebaseapp.com",
-    databaseURL: "https://bulvar-yemek-salonu-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "bulvar-yemek-salonu",
-    storageBucket: "bulvar-yemek-salonu.firebasestorage.app",
-    messagingSenderId: "199021521975",
-    appId: "1:199021521975:web:44cf9b4be253704de3a3b2"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
-  const auth = getAuth(app);
-
-  // BİZİM SOFRA için tamamen ayrı veritabanı yolu (Bulvar Yemek Salonu'na dokunmaz!)
-  const BASE_PATH = "bizim_sofra";
-  const productsRef = ref(db, `${BASE_PATH}/products`);
-  const settingsRef = ref(db, `${BASE_PATH}/settings`);
-  const catOrderRef = ref(db, `${BASE_PATH}/categoryOrder`);
-
-  const defaultSettings = {
-    brand: "BİZİM SOFRA",
-    slogan: "“Geleneksel Lezzetin Sıcak Adresi”",
-    owner: "İsmail Sütçü",
-    phone: "0505 134 93 59",
-    email: "ismailsutcu@yahoo.com.tr",
-    address: "Reşadiye Mahallesi, Şehit Teğmen Yavuzer Cad. No.47 - Çorlu - Tekirdağ",
-    iban: "TR43 0080 7002 6750 9715 3800 01",
-    iyzico: ""
-  };
-
-  const defaultProducts = [
-    { id: 1, name: "Adana Kebap", category: "Kebap & Izgara", price: 320, desc: "Zırh kıyması ile hazırlanan özel baharatlı Adana kebap, közlenmiş biber ve tırnak pide ile.", img: "" },
-    { id: 2, name: "Karışık Izgara", category: "Kebap & Izgara", price: 440, desc: "Kuzu şiş, tavuk şiş, Adana kebap ve kasap köfteden oluşan zengin ızgara tabağı.", img: "" },
-    { id: 3, name: "Hünkar Beğendi", category: "Ev Yemekleri", price: 290, desc: "Közlenmiş patlıcanlı beşamel sos yatağında lokum kıvamında dana tas kebabı.", img: "" },
-    { id: 4, name: "Kuşbaşılı Kaşarlı Pide", category: "Pide & Lahmacun", price: 260, desc: "Taş fırında çıtır hamur üzerine dana kuşbaşı, taze domates ve eritilmiş kaşar peyniri.", img: "" },
-    { id: 5, name: "Çıtır Lahmacun (2 Adet)", category: "Pide & Lahmacun", price: 190, desc: "İncecik hamur üzerinde özel harçlı 2 adet taş fırın lahmacun ve bol yeşillik.", img: "" },
-    { id: 6, name: "Etli Kuru Fasulye & Pilav", category: "Ev Yemekleri", price: 220, desc: "Geleneksel güveçte pişmiş dana etli kuru fasulye ve tereyağlı pirinç pilavı.", img: "" },
-    { id: 7, name: "Süzme Mercimek Çorbası", category: "Çorbalar", price: 95, desc: "Kırmızı mercimek ve kemik suyu ile hazırlanan sıcak başlangıç.", img: "" },
-    { id: 8, name: "Izgara Kasap Köfte", category: "Kebap & Izgara", price: 280, desc: "Özel harçlı ızgara dana köfte, köz sebzeler ve patates kızartması eşliğinde.", img: "" },
-    { id: 9, name: "Urfa Kebap", category: "Kebap & Izgara", price: 320, desc: "Acısız zırh kıyması ile hazırlanan Urfa kebap, bulgur pilavı ve köz domates ile.", img: "" },
-    { id: 10, name: "Tavuk Şiş", category: "Kebap & Izgara", price: 240, desc: "Özel sosla marine edilmiş tavuk göğsü ve but şiş, lavaş ve soğan salatası ile.", img: "" },
-    { id: 11, name: "Kuzu Pirzola", category: "Kebap & Izgara", price: 480, desc: "Kömür ateşinde pişmiş yumuşacık kuzu pirzola, köz biber ve patates ile.", img: "" },
-    { id: 12, name: "Kıymalı Kaşarlı Pide", category: "Pide & Lahmacun", price: 230, desc: "Taş fırında pişmiş çıtır kıymalı pide, üzerinde bol eritilmiş kaşar peyniri.", img: "" },
-    { id: 13, name: "Kavurmalı Pide", category: "Pide & Lahmacun", price: 290, desc: "Rize usulü dana kavurma ve taze kaşar peyniri ile taş fırından sıcacık.", img: "" },
-    { id: 14, name: "Orman Kebabı", category: "Ev Yemekleri", price: 270, desc: "Kuşbaşı dana eti, patates, havuç ve bezelye ile ağır ateşte pişmiş tencere yemeği.", img: "" },
-    { id: 15, name: "Ezogelin Çorbası", category: "Çorbalar", price: 95, desc: "Nane, pul biber ve limon eşliğinde sıcacık geleneksel ezogelin çorbası.", img: "" },
-    { id: 16, name: "Fırın Sütlaç", category: "Tatlılar", price: 110, desc: "Güveçte üzeri nar gibi kızarmış, bol fındıklı ev yapımı fırın sütlaç.", img: "" }
-  ];
-
-  let siteSettings = { ...defaultSettings };
-  let products = [...defaultProducts];
-  let categoryOrder = [];
-  let selectedGifts = {};
-  let activeGiftProdId = null;
-  let cart = [];
-  let currentCategory = "Tümü";
-  let searchQuery = "";
-  let currentUser = null;
-
-  const statusPill = document.getElementById("dbStatusPill");
-
-  onAuthStateChanged(auth, (user) => {
-    currentUser = user;
-  });
-
-  // Firebase'den canlı veri dinleme
-  onValue(productsRef, (snap) => {
-    const val = snap.val();
-    if (Array.isArray(val) && val.length > 0) {
-      products = val.filter(Boolean);
-    } else if (val && typeof val === "object") {
-      products = Object.values(val).filter(Boolean);
-    } else {
-      products = [...defaultProducts];
-    }
-    statusPill.textContent = "Canlı Bağlı";
-    statusPill.style.background = "#dcfce7";
-    statusPill.style.color = "#166534";
-    renderCategories();
-    renderProducts();
-    if (document.getElementById("adminPanelModal").classList.contains("open")) {
-      renderAdminTable();
-      renderAdminCategoryTable();
-    }
-  }, () => {
-    statusPill.textContent = "Bağlantı Hatası";
-    statusPill.style.background = "#fee2e2";
-    statusPill.style.color = "#991b1b";
-  });
-
-  onValue(settingsRef, (snap) => {
-    const val = snap.val();
-    if (val) {
-      siteSettings = { ...defaultSettings, ...val };
-    }
-    applySettingsToUI();
-  });
-
-  onValue(catOrderRef, (snap) => {
-    const val = snap.val();
-    if (Array.isArray(val)) {
-      categoryOrder = val;
-    }
-    renderCategories();
-    if (document.getElementById("adminPanelModal").classList.contains("open")) {
-      renderAdminCategoryTable();
-    }
-  });
-
-  function getOrderedCategories() {
-    const existing = [...new Set(products.map(p => p.category))];
-    const ordered = categoryOrder.filter(c => existing.includes(c));
-    const missing = existing.filter(c => !ordered.includes(c));
-    categoryOrder = [...ordered, ...missing];
-    return categoryOrder;
-  }
-
-  // Gizli Erişim Tetikleyicileri
-  let logoClicks = 0;
-  let clickTimer = null;
-  document.getElementById("secretTrigger").addEventListener("click", () => {
-    logoClicks++;
-    clearTimeout(clickTimer);
-    clickTimer = setTimeout(() => { logoClicks = 0; }, 1500);
-    if (logoClicks >= 5) {
-      logoClicks = 0;
-      openAdminAuth();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey && e.shiftKey && (e.key === "Y" || e.key === "y")) {
-      e.preventDefault();
-      openAdminAuth();
-    }
-  });
-
-  document.addEventListener("click", (e) => {
-    const pop = document.getElementById("freePopover");
-    if (pop.classList.contains("open") && !pop.contains(e.target) && !e.target.closest(".btn-free")) {
-      closeFreePopover();
-    }
-  });
-
-  window.openAdminAuth = function() {
-    if (currentUser) {
-      loadAdminData();
-      openModal("adminPanelModal");
-    } else {
-      document.getElementById("adminPassInput").value = "";
-      openModal("loginModal");
-      setTimeout(() => document.getElementById("adminEmailInput").focus(), 100);
-    }
-  };
-
-  window.verifyAdminLogin = async function() {
-    const email = document.getElementById("adminEmailInput").value.trim();
-    const pass = document.getElementById("adminPassInput").value;
-    if (!email || !pass) return showToast("E-posta ve şifre girin.");
-
-    try {
-      await signInWithEmailAndPassword(auth, email, pass);
-      closeModal("loginModal");
-      loadAdminData();
-      openModal("adminPanelModal");
-      showToast("Yönetici girişi başarılı!");
-    } catch (err) {
-      showToast("Giriş başarısız: E-posta veya şifre hatalı.");
-    }
-  };
-
-  window.adminLogout = async function() {
-    await signOut(auth);
-    closeModal("adminPanelModal");
-    showToast("Çıkış yapıldı.");
-  };
-
-  function applySettingsToUI() {
-    document.title = siteSettings.brand + " - Online Sipariş";
-    document.getElementById("uiBrandName").textContent = siteSettings.brand;
-    document.getElementById("uiSlogan").textContent = siteSettings.slogan;
-    document.getElementById("footBrand").textContent = siteSettings.brand;
-    document.getElementById("footSlogan").textContent = siteSettings.slogan;
-    document.getElementById("footOwner").textContent = siteSettings.owner;
-    document.getElementById("footPhone").textContent = siteSettings.phone;
-    document.getElementById("footEmail").textContent = siteSettings.email;
-    document.getElementById("footAddress").textContent = siteSettings.address;
-    document.getElementById("uiIbanOwner").textContent = siteSettings.owner.toUpperCase();
-    document.getElementById("uiIbanNo").textContent = siteSettings.iban;
-
-    const cleanWa = siteSettings.phone.replace(/\D/g, "");
-    const waFormatted = cleanWa.startsWith("90") ? cleanWa : "90" + cleanWa.replace(/^0/, "");
-    document.getElementById("uiWhatsappHeader").href = `https://wa.me/${waFormatted}?text=${encodeURIComponent("Merhaba " + siteSettings.brand + ", sipariş vermek istiyorum.")}`;
-  }
-
-  function renderCategories() {
-    const bar = document.getElementById("catBar");
-    const cats = ["Tümü", ...getOrderedCategories()];
-    bar.innerHTML = "";
-    cats.forEach(c => {
-      const btn = document.createElement("button");
-      btn.className = "cat-btn" + (c === currentCategory ? " active" : "");
-      btn.textContent = c;
-      btn.onclick = () => {
-        currentCategory = c;
-        closeFreePopover();
-        renderCategories();
-        renderProducts();
-      };
-      bar.appendChild(btn);
-    });
-
-    const input = document.createElement("input");
-    input.type = "text";
-    input.className = "search-input";
-    input.placeholder = "Yemek ara...";
-    input.value = searchQuery;
-    input.oninput = (e) => {
-      searchQuery = e.target.value.toLowerCase();
-      closeFreePopover();
-      renderProducts();
-    };
-    bar.appendChild(input);
-  }
-
-  function renderProducts() {
-    const grid = document.getElementById("productGrid");
-    grid.innerHTML = "";
-    const list = products.filter(p => {
-      const matchCat = currentCategory === "Tümü" || p.category === currentCategory;
-      const matchSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery) || (p.desc || "").toLowerCase().includes(searchQuery);
-      return matchCat && matchSearch;
-    });
-
-    document.getElementById("catHeading").textContent =
-      (currentCategory === "Tümü" ? "Tüm Menü Çeşitleri" : currentCategory) + ` (${list.length} Ürün)`;
-
-    if (list.length === 0) {
-      grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:30px; color:#6b7280;">Aradığınız kriterlere uygun ürün bulunamadı.</p>';
-      return;
-    }
-
-    list.forEach(p => {
-      const gift = selectedGifts[p.id];
-      const imgHtml = p.img
-        ? `<img src="${p.img}" alt="${p.name}">`
-        : `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14h18M5 14a7 7 0 0 1 14 0M12 4v3M7 18h10"/></svg><strong style="margin-top:6px; font-size:0.95rem;">${p.name}</strong>`;
-
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="card-img">${imgHtml}</div>
-        <div class="card-body">
-          <div class="card-top">
-            <div class="card-title">${p.name}</div>
-            <div class="card-price">${Number(p.price).toFixed(2)} ₺</div>
-          </div>
-          <p class="card-desc">${p.desc || ""}</p>
-          <div class="gift-tag" style="display:${gift ? 'block' : 'none'}">✓ Ücretsiz İkram: ${gift || ''}</div>
-          <button class="btn-free" onclick="openFreeOptions(${p.id}, this, event)">🎁 Ücretsiz Seçenekler</button>
-          <button class="btn-add" onclick="addToCart(${p.id})">Sepete Ekle</button>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-  }
-
-  window.openFreeOptions = function(prodId, btnEl, event) {
-    if (event) event.stopPropagation();
-    activeGiftProdId = prodId;
-    const current = selectedGifts[prodId] || "";
-    const body = document.getElementById("freeOptionsBody");
-    body.innerHTML = `
-      <p style="font-size:0.78rem; color:#4b5563; margin-bottom:8px;"><strong>Sadece 1 tanesini</strong> ücretsiz seçin:</p>
-      <div class="opt-group">
-        <div class="opt-title">Salatalar (Soğanlı / Soğansız)</div>
-        ${["Mevsim Salata (Soğanlı)", "Mevsim Salata (Soğansız)", "Çoban Salata (Soğanlı)", "Çoban Salata (Soğansız)"].map(item => `
-          <label class="opt-item"><input type="radio" name="giftChoice" value="${item}" ${current === item ? 'checked' : ''}> ${item}</label>
-        `).join("")}
-      </div>
-      <div class="opt-group">
-        <div class="opt-title">Tatlılar</div>
-        ${["Fırın Sütlaç", "İrmik Helvası", "Kemalpaşa Tatlısı"].map(item => `
-          <label class="opt-item"><input type="radio" name="giftChoice" value="${item}" ${current === item ? 'checked' : ''}> ${item}</label>
-        `).join("")}
-      </div>
-      <div class="opt-group">
-        <div class="opt-title">İçecekler</div>
-        ${["Yayık Ayran", "Kola / Gazlı İçecek", "Şalgam Suyu"].map(item => `
-          <label class="opt-item"><input type="radio" name="giftChoice" value="${item}" ${current === item ? 'checked' : ''}> ${item}</label>
-        `).join("")}
-      </div>
-    `;
-
-    const pop = document.getElementById("freePopover");
-    pop.classList.add("open");
-
-    const card = btnEl.closest(".card");
-    const rect = card.getBoundingClientRect();
-    const popWidth = pop.offsetWidth || 310;
-    const popHeight = pop.offsetHeight || 400;
-    const gap = 12;
-
-    if (window.innerWidth <= 640) {
-      pop.style.left = "50%";
-      pop.style.top = "50%";
-      pop.style.transform = "translate(-50%, -50%)";
-    } else {
-      pop.style.transform = "none";
-      let leftPos = rect.right + gap;
-      if (leftPos + popWidth > window.innerWidth - 10) {
-        leftPos = rect.left - popWidth - gap;
-      }
-      if (leftPos < 10) leftPos = 10;
-
-      let topPos = rect.top;
-      if (topPos + popHeight > window.innerHeight - 10) {
-        topPos = window.innerHeight - popHeight - 10;
-      }
-      if (topPos < 70) topPos = 70;
-
-      pop.style.left = leftPos + "px";
-      pop.style.top = topPos + "px";
-    }
-  };
-
-  window.closeFreePopover = function() {
-    document.getElementById("freePopover").classList.remove("open");
-  };
-
-  window.confirmFreeGift = function() {
-    const sel = document.querySelector('input[name="giftChoice"]:checked');
-    if (!sel) return showToast("Lütfen 1 adet ücretsiz ikram seçin.");
-
-    const chosenGift = sel.value;
-    selectedGifts[activeGiftProdId] = chosenGift;
-
-    const cartItem = [...cart].reverse().find(item => item.prodId === activeGiftProdId && item.gift === "Seçilmedi")
-                  || [...cart].reverse().find(item => item.prodId === activeGiftProdId);
-    if (cartItem) {
-      cartItem.gift = chosenGift;
-      updateCartUI();
-    }
-
-    closeFreePopover();
-    renderProducts();
-    showToast("Ücretsiz ikram seçildi ve sepete yansıtıldı.");
-  };
-
-  window.addToCart = function(prodId) {
-    const prod = products.find(p => p.id === prodId);
-    const gift = selectedGifts[prodId] || "Seçilmedi";
-    cart.push({ uid: Date.now() + Math.random(), prodId: prodId, name: prod.name, price: Number(prod.price), gift });
-    updateCartUI();
-    showToast(prod.name + " sepete eklendi.");
-  };
-
-  window.removeFromCart = function(uid) {
-    cart = cart.filter(i => i.uid !== uid);
-    updateCartUI();
-  };
-
-  function updateCartUI() {
-    document.getElementById("cartBadge").textContent = cart.length;
-    const list = document.getElementById("cartList");
-    const totalEl = document.getElementById("cartTotal");
-
-    if (cart.length === 0) {
-      list.innerHTML = '<p style="text-align:center; color:#6b7280; padding:12px;">Sepetiniz boş.</p>';
-      totalEl.textContent = "0,00 ₺";
-      return;
-    }
-
-    let sum = 0;
-    list.innerHTML = "";
-    cart.forEach(item => {
-      sum += item.price;
-      const row = document.createElement("div");
-      row.className = "cart-row";
-      row.innerHTML = `
-        <div>
-          <strong style="font-size:0.92rem;">${item.name} (${item.price.toFixed(2)} ₺)</strong><br>
-          <small style="color:var(--green); font-weight:600;">Ücretsiz İkram: ${item.gift}</small>
-        </div>
-        <button onclick="removeFromCart(${item.uid})" style="background:#fee2e2; color:#b91c1c; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:0.75rem;">Sil</button>
-      `;
-      list.appendChild(row);
-    });
-    totalEl.textContent = sum.toFixed(2) + " ₺";
-  }
-
-  window.onPayChange = function() {
-    const val = document.querySelector('input[name="payType"]:checked').value;
-    document.getElementById("ibanCard").style.display = val === "IBAN Havale / EFT" ? "block" : "none";
-    document.getElementById("iyzicoLinkBox").style.display = val === "İyzico Link ile Ödeme" ? "block" : "none";
-  };
-
-  window.copyIban = function() {
-    navigator.clipboard.writeText(siteSettings.iban);
-    showToast("IBAN kopyalandı.");
-  };
-
-  window.sendOrderWhatsapp = function() {
-    if (cart.length === 0) return showToast("Sepetiniz boş.");
-    const pay = document.querySelector('input[name="payType"]:checked').value;
-    let total = 0;
-    let msg = [`*${siteSettings.brand} - YENİ SİPARİŞ*`, "-------------------"];
-    cart.forEach((item, idx) => {
-      total += item.price;
-      msg.push(`${idx + 1}. ${item.name} - ${item.price.toFixed(2)} ₺`);
-      msg.push(`   ↳ İkram: ${item.gift}`);
-    });
-    msg.push("-------------------");
-    msg.push(`*Toplam:* ${total.toFixed(2)} ₺`);
-    msg.push(`*Ödeme:* ${pay}`);
-
-    const cleanWa = siteSettings.phone.replace(/\D/g, "");
-    const waFormatted = cleanWa.startsWith("90") ? cleanWa : "90" + cleanWa.replace(/^0/, "");
-    window.open(`https://wa.me/${waFormatted}?text=${encodeURIComponent(msg.join("\n"))}`, "_blank");
-  };
-
-  function loadAdminData() {
-    document.getElementById("setBrand").value = siteSettings.brand;
-    document.getElementById("setSlogan").value = siteSettings.slogan;
-    document.getElementById("setOwner").value = siteSettings.owner;
-    document.getElementById("setPhone").value = siteSettings.phone;
-    document.getElementById("setEmail").value = siteSettings.email;
-    document.getElementById("setIyzico").value = siteSettings.iyzico || "";
-    document.getElementById("setIban").value = siteSettings.iban;
-    document.getElementById("setAddress").value = siteSettings.address;
-    resetProdForm();
-    renderAdminTable();
-    renderAdminCategoryTable();
-  }
-
-  function renderAdminTable() {
-    const tbody = document.getElementById("adminProductTable");
-    tbody.innerHTML = "";
-    products.forEach((p, idx) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>
-          <button class="btn-sm btn-move" onclick="moveProduct(${idx}, -1)" ${idx === 0 ? 'disabled style="opacity:0.4;"' : ''}>▲</button>
-          <button class="btn-sm btn-move" onclick="moveProduct(${idx}, 1)" ${idx === products.length - 1 ? 'disabled style="opacity:0.4;"' : ''}>▼</button>
-        </td>
-        <td>${p.name}</td>
-        <td>${p.category}</td>
-        <td>${Number(p.price).toFixed(2)} ₺</td>
-        <td>
-          <button class="btn-sm btn-edit" onclick="adminEditProduct(${p.id})">Düzenle</button>
-          <button class="btn-sm btn-del" onclick="adminDeleteProduct(${p.id})">Sil</button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
-
-  async function saveProductsToDB() {
-    try {
-      await set(productsRef, products);
-    } catch (e) {
-      showToast("Kaydetme hatası! Yetkinizi kontrol edin.");
-    }
-  }
-
-  window.moveProduct = async function(index, direction) {
-    const newIndex = index + direction;
-    if (newIndex < 0 || newIndex >= products.length) return;
-    const temp = products[index];
-    products[index] = products[newIndex];
-    products[newIndex] = temp;
-    await saveProductsToDB();
-    showToast("Ürün sırası Firebase'e kaydedildi.");
-  };
-
-  function renderAdminCategoryTable() {
-    const tbody = document.getElementById("adminCategoryTable");
-    const cats = getOrderedCategories();
-    tbody.innerHTML = "";
-    cats.forEach((cat, idx) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${idx + 1}</strong></td>
-        <td>${cat}</td>
-        <td>
-          <button class="btn-sm btn-move" onclick="moveCategory(${idx}, -1)" ${idx === 0 ? 'disabled style="opacity:0.4;"' : ''}>▲ Yukarı</button>
-          <button class="btn-sm btn-move" onclick="moveCategory(${idx}, 1)" ${idx === cats.length - 1 ? 'disabled style="opacity:0.4;"' : ''}>▼ Aşağı</button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
-
-  window.moveCategory = async function(index, direction) {
-    const cats = getOrderedCategories();
-    const newIndex = index + direction;
-    if (newIndex < 0 || newIndex >= cats.length) return;
-    const temp = cats[index];
-    cats[index] = cats[newIndex];
-    cats[newIndex] = temp;
-    categoryOrder = cats;
-    try {
-      await set(catOrderRef, categoryOrder);
-      showToast("Kategori sırası Firebase'e kaydedildi.");
-    } catch (e) {
-      showToast("Kaydetme hatası!");
-    }
-  };
-
-  window.adminEditProduct = function(id) {
-    const p = products.find(x => x.id === id);
-    if (!p) return;
-    document.getElementById("editProdId").value = p.id;
-    document.getElementById("newProdName").value = p.name;
-    document.getElementById("newProdCat").value = p.category;
-    document.getElementById("newProdPrice").value = p.price;
-    document.getElementById("newProdImg").value = p.img || "";
-    document.getElementById("newProdDesc").value = p.desc || "";
-    document.getElementById("formProdTitle").textContent = "Ürünü Düzenle";
-    document.getElementById("btnSaveProd").textContent = "Değişiklikleri Kaydet";
-    document.getElementById("btnCancelEdit").style.display = "inline-block";
-  };
-
-  window.resetProdForm = function() {
-    document.getElementById("editProdId").value = "";
-    document.getElementById("newProdName").value = "";
-    document.getElementById("newProdCat").value = "";
-    document.getElementById("newProdPrice").value = "";
-    document.getElementById("newProdImg").value = "";
-    document.getElementById("newProdDesc").value = "";
-    document.getElementById("formProdTitle").textContent = "Yeni Ürün Ekle";
-    document.getElementById("btnSaveProd").textContent = "Ürünü Ekle";
-    document.getElementById("btnCancelEdit").style.display = "none";
-  };
-
-  window.adminSaveProduct = async function() {
-    const editId = document.getElementById("editProdId").value;
-    const name = document.getElementById("newProdName").value.trim();
-    const category = document.getElementById("newProdCat").value.trim() || "Genel";
-    const price = parseFloat(document.getElementById("newProdPrice").value);
-    const img = document.getElementById("newProdImg").value.trim();
-    const desc = document.getElementById("newProdDesc").value.trim();
-
-    if (!name || isNaN(price)) return showToast("Ürün adı ve geçerli fiyat girin.");
-
-    if (editId) {
-      const idx = products.findIndex(p => p.id == editId);
-      if (idx !== -1) {
-        products[idx] = { ...products[idx], name, category, price, desc, img };
-      }
-    } else {
-      products.push({ id: Date.now(), name, category, price, desc, img });
-    }
-
-    await saveProductsToDB();
-    resetProdForm();
-    showToast(editId ? "Ürün Firebase'de güncellendi." : "Yeni ürün Firebase'e eklendi.");
-  };
-
-  window.adminDeleteProduct = async function(id) {
-    products = products.filter(p => p.id !== id);
-    await saveProductsToDB();
-    showToast("Ürün Firebase'den silindi.");
-  };
-
-  window.saveSiteSettings = async function() {
-    siteSettings = {
-      brand: document.getElementById("setBrand").value.trim() || siteSettings.brand,
-      slogan: document.getElementById("setSlogan").value.trim(),
-      owner: document.getElementById("setOwner").value.trim(),
-      phone: document.getElementById("setPhone").value.trim(),
-      email: document.getElementById("setEmail").value.trim(),
-      iyzico: document.getElementById("setIyzico").value.trim(),
-      iban: document.getElementById("setIban").value.trim(),
-      address: document.getElementById("setAddress").value.trim()
-    };
-
-    try {
-      await set(settingsRef, siteSettings);
-      showToast("Site ayarları Firebase'e kaydedildi.");
-    } catch (e) {
-      showToast("Ayarları kaydetme hatası!");
-    }
-  };
-
-  window.switchTab = function(tabId, btn) {
-    document.querySelectorAll(".admin-tab-content").forEach(el => el.style.display = "none");
-    document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
-    document.getElementById(tabId).style.display = "block";
-    btn.classList.add("active");
-    if (tabId === "tabCategories") renderAdminCategoryTable();
-  };
-
-  window.openModal = function(id) { document.getElementById(id).classList.add("open"); };
-  window.closeModal = function(id) { document.getElementById(id).classList.remove("open"); };
-
-  function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.style.display = "block";
-    setTimeout(() => { t.style.display = "none"; }, 2800);
-  }
-
-  applySettingsToUI();
-  renderCategories();
-  renderProducts();
-  updateCartUI();
-</script>
-</body>
-</html>
+          <input type="hidden" id="editProdId" valu
